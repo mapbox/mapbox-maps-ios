@@ -1,5 +1,5 @@
 {
-    "MapboxCoreMaps": "11.38.0",
-    "MapboxCommon": "24.38.0",
+    "MapboxCoreMaps": "11.38.0-SNAPSHOT-11-30--11-47.git-6767981",
+    "MapboxCommon": "24.38.0-SNAPSHOT-11-30--11-47.git-6767981",
     "Turf": "4.1.0"
 }

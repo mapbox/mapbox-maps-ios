@@ -4,8 +4,11 @@ Mapbox welcomes participation and contributions from everyone.
 
 ## main
 
+## 11.37.0-rc.1 - 30 November, 2026
+
 ### Features ✨ and improvements 🏁
 * Add the experimental Albers equal-area projection: `StyleProjectionName.albers`. Use the experimental `StyleProjection.albers(center:parallels:)`, `StyleProjection.center` and `StyleProjection.parallels` to configure it for a region.
+* Add an experimental `viewPoint` to `CameraState` and `CameraOptions` to control where the camera's optical axis crosses the viewport.
 ```swift
 try mapView.mapboxMap.setProjection(.albers(
     center: CLLocationCoordinate2D(latitude: 50, longitude: 10),
@@ -15,6 +18,17 @@ try mapView.mapboxMap.setProjection(.albers(
 * Add the `FeaturesetDescriptor.standardWater` featureset and `StandardWaterFeature` for Standard style interactions.
 * Add the `colorMix3dLandmarks` parameter to `MapStyle.standard(...)` to set the color mix level for landmark building models.
 * Promote view annotation collision APIs to stable: `ViewAnnotation.enableSymbolLayerCollision`, `ViewAnnotation.enableAvoidRegions`, `ViewAnnotationOptions.enableSymbolLayerCollision`, `ViewAnnotationOptions.collisionBoxes`, `ViewAnnotationOptions.enableAvoidRegions`, `ViewAnnotationManager.viewAnnotationAvoidRegions`, `ViewAnnotationManager.viewAnnotationAvoidLayers` and `UIView.mbxViewAnnotationCollisionBox`, and in SwiftUI `MapViewAnnotation.enableSymbolLayerCollision(_:)`, `View.mbxViewAnnotationCollisionBox(_:)` and `Map.viewAnnotationAvoidLayers(_:)`.
+
+### Bug fixes 🐞
+* Fix a faint seam between repeats of a line-pattern image, and pattern images being slightly squeezed along the line.
+* Fix feature state changes on draped layers not rendering on globe and terrain until the camera moves.
+* Fix fill-extrusion layers being hidden behind elevated raster layers at low pitch when terrain is disabled.
+* Fix `queryRenderedRasterValues` failing without a layer filter when the style has a vector source.
+* Fix `SourceDataLoaded` tile events reporting `loaded: true` for a vector source while some of its layers were still loading.
+* Fix map flickering when transitioning between globe and Mercator projections, including for symbol, circle, and heatmap layers.
+* Fix incorrect zoom when fitting a list of coordinates with a flipped viewport, and fix missing tiles below the screen at high pitch.
+* Fix model-color not being applied correctly due to a missed sRGB to linear color conversion.
+
 ## 11.36.0 - 26 November, 2026
 
 ### Breaking changes ⚠️

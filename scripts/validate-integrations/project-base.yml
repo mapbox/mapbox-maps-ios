@@ -23,7 +23,7 @@ targetTemplates:
     sources: [ViewController.swift]
     platform: iOS
     deploymentTarget:
-      iOS: 14.0
+      iOS: 15.0
     type: application
     info:
       path: Info.plist

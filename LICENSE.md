@@ -1,6 +1,6 @@
 ## License
 
-Mapbox Maps for iOS version 11.38.0-SNAPSHOT-12-02--01-37.git-ff267cf
+Mapbox Maps for iOS version 11.38.0-SNAPSHOT-12-02--10-14.git-6ca5208
 Mapbox Maps iOS SDK
 
 Copyright &copy; 2021 - 2026 Mapbox, Inc. All rights reserved.
@@ -31,7 +31,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ---
 
-### MapboxCoreMaps,11.38.0-SNAPSHOT-12-02--01-37.git-ff267cf,Mapbox ToS,Mapbox,https://www.mapbox.com/
+### MapboxCoreMaps,11.38.0-SNAPSHOT-12-02--10-14.git-6ca5208,Mapbox ToS,Mapbox,https://www.mapbox.com/
 
 ```
 Mapbox Core Maps version 11.0

@@ -4,6 +4,8 @@ Mapbox welcomes participation and contributions from everyone.
 
 ## main
 
+## 11.36.1 - 03 December, 2026
+
 ## 11.36.0 - 26 November, 2026
 
 ### Breaking changes ⚠️

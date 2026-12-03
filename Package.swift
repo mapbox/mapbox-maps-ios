@@ -4,8 +4,8 @@
 import PackageDescription
 import Foundation
 
-let commonVersion: Version = "24.38.0-SNAPSHOT-12-03--08-42.git-1f4f2d5"
-let coreMapsVersion: Version = "11.38.0-SNAPSHOT-12-03--08-42.git-1f4f2d5"
+let commonVersion: Version = "24.38.0-SNAPSHOT-12-03--11-22.git-9a9411c"
+let coreMapsVersion: Version = "11.38.0-SNAPSHOT-12-03--11-22.git-9a9411c"
 let turfVersion: Version = "4.1.0"
 
 let mapboxMapsPath: String? = nil

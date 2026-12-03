@@ -28,6 +28,7 @@ try mapView.mapboxMap.setProjection(.albers(
 * Fix map flickering when transitioning between globe and Mercator projections, including for symbol, circle, and heatmap layers.
 * Fix incorrect zoom when fitting a list of coordinates with a flipped viewport, and fix missing tiles below the screen at high pitch.
 * Fix model-color not being applied correctly due to a missed sRGB to linear color conversion.
+## 11.36.1 - 03 December, 2026
 
 ## 11.36.0 - 26 November, 2026
 

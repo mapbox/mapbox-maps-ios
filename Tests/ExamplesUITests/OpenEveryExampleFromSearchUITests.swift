@@ -16,6 +16,8 @@ final class OpenEveryExampleFromSearchUITests: XCTestCase {
     }
 
     private func openSearchTab() {
+        // Test Lab devices can sit sideways in the rack.
+        app.launchEnvironment["MAPBOX_PORTRAIT_ONLY"] = "1"
         app.launch()
         app.tabBars.buttons["Search"].tap()
         XCTAssertTrue(app.cells.buttons.firstMatch.waitForExistence(timeout: 10), "Search tab shows no examples")

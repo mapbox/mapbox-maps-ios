@@ -7,6 +7,8 @@ import MapboxCommon
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
+    static let portraitOnly = ProcessInfo.processInfo.environment["MAPBOX_PORTRAIT_ONLY"] == "1"
+
     lazy var geofencing = GeofencingFactory.getOrCreate()
 
     lazy var window: UIWindow? = {
@@ -40,6 +42,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         UITabBar.appearance().scrollEdgeAppearance = tabBarAppearance
 
         return true
+    }
+
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        AppDelegate.portraitOnly ? .portrait : .all
     }
 }
 
@@ -125,7 +131,8 @@ final class SceneDelegate: NSObject, UISceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
 
-        let window = FingerTipWindow(windowScene: windowScene)
+        // Fingertips' overlay window makes the scene take every orientation again.
+        let window = AppDelegate.portraitOnly ? UIWindow(windowScene: windowScene) : FingerTipWindow(windowScene: windowScene)
 
         let rootView = ExamplesRootView()
         let hostingController = UIHostingController(rootView: rootView)

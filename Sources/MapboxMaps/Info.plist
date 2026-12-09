@@ -15,10 +15,10 @@
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
-	<string>11.35.4</string>
+	<string>11.35.5</string>
 	<key>CFBundleVersion</key>
-	<string>613</string>
+	<string>614</string>
 	<key>MBXBundleVersion</key>
-	<string>11.35.4</string>
+	<string>11.35.5</string>
 </dict>
 </plist>

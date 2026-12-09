@@ -7,7 +7,6 @@ Mapbox welcomes participation and contributions from everyone.
 ## 11.37.0-rc.2 - 08 December, 2026
 
 ### Bug fixes 🐞
-* Fix paint using `is-active-floor` not updating when the active indoor floor changes.
 * Work around a possible cause of a rare crash at app launch on iOS 17 and later (`EXC_BAD_ACCESS` on the `com.mapbox.common.location.clmonitor` queue).
 * Fix a crash when a raster source shares its URL and tile size with a raster-dem source.
 * Fix draped layers whose paint depends on the worldview or active floor not updating on globe and terrain until the camera moves.

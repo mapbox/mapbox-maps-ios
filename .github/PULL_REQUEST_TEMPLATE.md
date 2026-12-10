@@ -32,5 +32,6 @@ Describe the changes in this PR here.
  - [ ] Add a changelog entry to to bottom of the relevant section (typically the `## main` heading near the top).
  - [ ] Update the guides (internal access only), README.md, and DEVELOPING.md if their contents are impacted by these changes.
  - [ ] If this PR is a `v10.[version]` release branch fix / enhancement, merge it to `main` first and then port to `v10.[version]` release branch.
+ - [ ] I guarantee that this contribution was not authored in Russia, Belarus, or China. See [Restricted locations](https://github.com/mapbox/mapbox-maps-ios/blob/main/CONTRIBUTING.md#restricted-locations).
 
 PRs must be submitted under the terms of our Contributor License Agreement [CLA](https://github.com/mapbox/mapbox-maps-ios/blob/main/CONTRIBUTING.md#contributor-license-agreement).

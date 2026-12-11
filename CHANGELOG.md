@@ -4,6 +4,9 @@ Mapbox welcomes participation and contributions from everyone.
 
 ## main
 
+### Features ✨ and improvements 🏁
+* Promote SwiftUI `Marker`, `MarkerAnimationEffect` and `MarkerAnimationTrigger` to stable.
+
 ## 11.37.0 - 10 December, 2026
 
 ## 11.37.0-rc.2 - 08 December, 2026

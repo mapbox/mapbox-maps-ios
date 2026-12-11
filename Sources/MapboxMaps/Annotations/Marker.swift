@@ -24,7 +24,6 @@ import SwiftUI
 /// Each marker creates a SwiftUI view, so for scenarios with 100+ markers, consider using ``PointAnnotation``.
 /// Additionally, `Marker`s appear above all content of MapView (e.g. layers, annotations, puck). If you need to display annotation between layers or below a puck, use ``PointAnnotation``.
 @_documentation(visibility: public)
-@_spi(Experimental)
 public struct Marker {
 
     /// The geographic location of the Marker

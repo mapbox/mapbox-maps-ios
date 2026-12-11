@@ -10,7 +10,6 @@ import SwiftUI
 ///     .animation(.fadeOut, when: .disappear)
 /// ```
 @_documentation(visibility: public)
-@_spi(Experimental)
 public struct MarkerAnimationEffect {
     internal enum Effect {
         case wiggle
@@ -54,7 +53,6 @@ public struct MarkerAnimationEffect {
 
 /// Defines when a marker animation should be triggered.
 @_documentation(visibility: public)
-@_spi(Experimental)
 public struct MarkerAnimationTrigger: Hashable {
     private let rawValue: String
 

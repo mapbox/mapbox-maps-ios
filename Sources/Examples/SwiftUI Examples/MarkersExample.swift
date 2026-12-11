@@ -1,6 +1,6 @@
 import SwiftUI
 import Turf
-@_spi(Experimental) import MapboxMaps
+import MapboxMaps
 
 struct MarkersExample: View {
     @State private var markerColor = Color(red: 207/255, green: 218/255, blue: 247/255, opacity: 1.0)

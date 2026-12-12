@@ -1,7 +1,7 @@
 // This file is generated.
 import UIKit
 
-/// Layer that removes 3D content from map.
+/// Layer that removes 3D content from map. By default, a clip layer removes landmarks and buildings (`building` layers and fill-extrusions used for buildings) below it, plus the layer types in `clip-layer-types`.
 ///
 /// - SeeAlso: [Mapbox Style Specification](https://docs.mapbox.com/style-spec/reference/layers/#clip)
 public struct ClipLayer: Layer, Equatable {
@@ -39,7 +39,7 @@ public struct ClipLayer: Layer, Equatable {
     /// Whether this layer is displayed.
     public var visibility: Value<Visibility>
 
-    /// Removes content from layers with the specified scope. By default all layers are affected. For example specifying `basemap` will only remove content from the Mapbox Standard style layers which have the same scope
+    /// Removes content from layers with the specified scope. By default, layers in all scopes are affected. Only applies to the layer types in `clip-layer-types`: landmarks and buildings are removed regardless of scope. For example specifying `basemap` will only remove content from the Mapbox Standard style layers which have the same scope
     /// Default value: [].
     public var clipLayerScope: Value<[String]>?
 
@@ -148,13 +148,13 @@ extension ClipLayer {
         with(self, setter(\.maxZoom, newValue))
     }
 
-    /// Removes content from layers with the specified scope. By default all layers are affected. For example specifying `basemap` will only remove content from the Mapbox Standard style layers which have the same scope
+    /// Removes content from layers with the specified scope. By default, layers in all scopes are affected. Only applies to the layer types in `clip-layer-types`: landmarks and buildings are removed regardless of scope. For example specifying `basemap` will only remove content from the Mapbox Standard style layers which have the same scope
     /// Default value: [].
     public func clipLayerScope(_ constant: [String]) -> Self {
         with(self, setter(\.clipLayerScope, .constant(constant)))
     }
 
-    /// Removes content from layers with the specified scope. By default all layers are affected. For example specifying `basemap` will only remove content from the Mapbox Standard style layers which have the same scope
+    /// Removes content from layers with the specified scope. By default, layers in all scopes are affected. Only applies to the layer types in `clip-layer-types`: landmarks and buildings are removed regardless of scope. For example specifying `basemap` will only remove content from the Mapbox Standard style layers which have the same scope
     /// Default value: [].
     public func clipLayerScope(_ expression: Exp) -> Self {
         with(self, setter(\.clipLayerScope, .expression(expression)))

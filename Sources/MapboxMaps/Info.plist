@@ -17,8 +17,8 @@
 	<key>CFBundleShortVersionString</key>
 	<string>11.39.0</string>
 	<key>CFBundleVersion</key>
-	<string>659</string>
+	<string>660</string>
 	<key>MBXBundleVersion</key>
-	<string>11.39.0</string>
+	<string>11.39.0-SNAPSHOT-12-14--11-20.git-ad7788f</string>
 </dict>
 </plist>

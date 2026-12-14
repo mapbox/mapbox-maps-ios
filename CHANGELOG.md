@@ -4,8 +4,22 @@ Mapbox welcomes participation and contributions from everyone.
 
 ## main
 
+## 11.38.0-rc.1 - 14 December, 2026
+
 ### Features ✨ and improvements 🏁
 * Promote SwiftUI `Marker`, `MarkerAnimationEffect` and `MarkerAnimationTrigger` to stable.
+
+### Breaking changes ⚠️
+* Raised the minimum supported iOS version of MapboxCommon to 15.0.
+* Raised the minimum supported iOS version to 15.0.
+
+### Bug fixes 🐞
+* Fix `clip` layers ignoring all but the two largest holes of their source polygons.
+* Fix filters and layout properties using the worldview expression on fill, line, circle, and other non-symbol layers not updating after the worldview changes.
+* Fix point queries on 3D landmarks returning incorrect or unsorted results by testing the actual model geometry instead of only its bounding box.
+* Fix zoom overrides, null value handling, and localized name filtering for vector tile feature properties.
+* Fix an issue where updating a filter to add or remove a collator (case/diacritic-sensitivity setting) on a comparison could be ignored, leaving the old filter behavior in effect.
+* Fix `queryRenderedFeatures` and tap interactions on 3D landmarks: reported positions were wrong, and landmarks that use `model-translation` were not found where they are drawn. Fix `model-scale` scaling 3D landmarks away from their center.
 
 ## 11.37.0 - 10 December, 2026
 

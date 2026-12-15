@@ -21,6 +21,8 @@ Mapbox welcomes participation and contributions from everyone.
 * Fix an issue where updating a filter to add or remove a collator (case/diacritic-sensitivity setting) on a comparison could be ignored, leaving the old filter behavior in effect.
 * Fix `queryRenderedFeatures` and tap interactions on 3D landmarks: reported positions were wrong, and landmarks that use `model-translation` were not found where they are drawn. Fix `model-scale` scaling 3D landmarks away from their center.
 
+## 11.37.1 - 15 December, 2026
+
 ## 11.37.0 - 10 December, 2026
 
 ## 11.37.0-rc.2 - 08 December, 2026

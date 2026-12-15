@@ -55,8 +55,7 @@ GEM
     domain_name (0.6.20240107)
     dotenv (2.8.1)
     emoji_regex (3.2.3)
-    excon (1.5.0)
-      logger
+    excon (1.13.0)
     faraday (1.10.6)
       faraday-em_http (~> 1.0)
       faraday-em_synchrony (~> 1.0)
@@ -252,7 +251,7 @@ PLATFORMS
 
 DEPENDENCIES
   addressable (>= 2.9.0)
-  excon (>= 1.5.0)
+  excon (>= 1.13.0)
   faraday (~> 1.10.6)
   fastlane (~> 2.237)
   fastlane-plugin-firebase_test_lab!

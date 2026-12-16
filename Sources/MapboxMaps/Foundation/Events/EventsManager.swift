@@ -124,6 +124,8 @@ internal final class EventsManager: EventsManagerProtocol {
             "userId": userId,
             "model": model,
             "operatingSystem": operatingSystem,
+            "sdkIdentifier": Constants.MGLAPIClientUserAgentBase,
+            "sdkVersion": Constants.SDKVersion,
             "resolution": resolution,
             "accessibilityFontScale": accessibilityFontScale,
             "orientation": orientation,

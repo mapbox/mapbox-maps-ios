@@ -4,6 +4,9 @@ Mapbox welcomes participation and contributions from everyone.
 
 ## main
 
+### Features ✨ and improvements 🏁
+* The `map.load` telemetry event now includes `sdkIdentifier` and `sdkVersion`, matching the Android SDK.
+
 ## 11.38.0-rc.1 - 14 December, 2026
 
 ### Features ✨ and improvements 🏁

@@ -4,6 +4,11 @@ Mapbox welcomes participation and contributions from everyone.
 
 ## main
 
+## 11.32.7 - 18 December, 2026
+
+### Bug fixes 🐞
+* Fix a rare renderer crash when an image-provider icon, such as a landmark icon, is dropped while it is being decoded.
+
 ## 11.32.6 - 03 December, 2026
 
 ## 11.32.5 - 20 November, 2026

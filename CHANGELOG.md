@@ -6,6 +6,8 @@ Mapbox welcomes participation and contributions from everyone.
 
 ### Features ✨ and improvements 🏁
 * The `map.load` telemetry event now includes `sdkIdentifier` and `sdkVersion`, matching the Android SDK.
+* Add per-category POI density parameters to `MapStyle.standard(...)` and `MapStyle.standardSatellite(...)`: `densityModePointOfInterestLabels` and `density<Category>PointOfInterestLabels` for arts, automotive, education, food, lodging, medical, park, service, shop, sport and other POIs.
+* Add 3D landmark color parameters to `MapStyle.standard(...)`: `colorMode3dLandmarks`, `color3dLandmarkRoofs`, `color3dLandmarkWalls` and `color3dLandmarkWindows`.
 
 ## 11.38.0-rc.1 - 14 December, 2026
 

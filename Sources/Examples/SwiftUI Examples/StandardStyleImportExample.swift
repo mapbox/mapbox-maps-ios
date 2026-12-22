@@ -8,6 +8,8 @@ struct StandardStyleImportExample: View {
     @State private var panelHeight: CGFloat = 0
     @State private var showRealEstate = true
     @State private var show3DObjects = true
+    @State private var categoricalPoiDensity = false
+    @State private var customLandmarkColors = false
     @State private var selectedPriceLabel: FeaturesetFeature?
 
     var body: some View {
@@ -62,7 +64,16 @@ struct StandardStyleImportExample: View {
             showTransitLabels: showLabels,
             showPlaceLabels: showLabels,
             showRoadLabels: showLabels,
-            show3dObjects: show3DObjects))
+            show3dObjects: show3DObjects,
+            /// The landmark colors only apply in the `custom` mode.
+            color3dLandmarkRoofs: StyleColor(UIColor(red: 0.18, green: 0.49, blue: 0.20, alpha: 1)),
+            color3dLandmarkWalls: StyleColor(UIColor(red: 1.0, green: 0.88, blue: 0.51, alpha: 1)),
+            color3dLandmarkWindows: StyleColor(UIColor(red: 0.08, green: 0.40, blue: 0.75, alpha: 1)),
+            colorMode3dLandmarks: customLandmarkColors ? .custom : .default,
+            /// The per-category densities only apply in the `categorical` mode.
+            densityFoodPointOfInterestLabels: 5,
+            densityModePointOfInterestLabels: categoricalPoiDensity ? .categorical : .default,
+            densityShopPointOfInterestLabels: 0))
         .additionalSafeAreaInsets(.bottom, panelHeight)
         .ignoresSafeArea()
         .overlay(alignment: .bottom) {
@@ -94,6 +105,8 @@ struct StandardStyleImportExample: View {
             Toggle("Labels", isOn: $showLabels)
             Toggle("Show Real Estate", isOn: $showRealEstate)
             Toggle("Show 3D Objects", isOn: $show3DObjects)
+            Toggle("Categorical POI density (food 5, shops 0)", isOn: $categoricalPoiDensity)
+            Toggle("Custom landmark colors", isOn: $customLandmarkColors)
         }
         .padding(10)
         .floating(RoundedRectangle(cornerRadius: 10))

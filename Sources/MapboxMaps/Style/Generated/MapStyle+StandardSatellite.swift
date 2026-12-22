@@ -23,7 +23,19 @@ extension MapStyle {
     ///   - colorRoadLabels: Set a custom color for road labels. Default value: `hsl(0, 0%, 100%)`.
     ///   - colorRoads: Set a custom color for roads. Default value: `hsl(224, 25%, 75%)`.
     ///   - colorTrunks: Set a custom color for trunk roads. Default value: `hsl(235, 20%, 80%)`.
+    ///   - densityArtsPointOfInterestLabels: Set the density of museum, theatre, monument and landmark labels. Default value: `3`.
+    ///   - densityAutomotivePointOfInterestLabels: Set the density of car park, fuel station and car repair labels. Default value: `3`.
+    ///   - densityEducationPointOfInterestLabels: Set the density of school, college and university labels. Default value: `3`.
+    ///   - densityFoodPointOfInterestLabels: Set the density of restaurant, cafe and bar labels. Default value: `3`.
+    ///   - densityLodgingPointOfInterestLabels: Set the density of hotel, motel and hostel labels. Default value: `3`.
+    ///   - densityMedicalPointOfInterestLabels: Set the density of doctor, dentist, pharmacy and hospital labels. Default value: `3`.
+    ///   - densityModePointOfInterestLabels: Use one density for all POIs, or set one per category. Default value: `default`.
+    ///   - densityOtherPointOfInterestLabels: Set the density of town hall, post office, place of worship and other POI labels. Default value: `3`.
+    ///   - densityParkPointOfInterestLabels: Set the density of park, garden and playground labels. Default value: `3`.
     ///   - densityPointOfInterestLabels: Set the density of POI labels. Default value: `3`.
+    ///   - densityServicePointOfInterestLabels: Set the density of bank, laundry and bicycle rental labels. Default value: `3`.
+    ///   - densityShopPointOfInterestLabels: Set the density of clothing store, grocery and convenience store labels. Default value: `3`.
+    ///   - densitySportPointOfInterestLabels: Set the density of gym, sports pitch and pool labels. Default value: `3`.
     ///   - fuelingStationModePointOfInterestLabels: Control the visibility of fuel and electric charging station POI labels. Default displays both types. Default value: `default`.
     ///   - roadsBrightness: Control how bright road network appear in dark styles. Default value: `0.7`.
     ///   - showAdminBoundaries: Show or hide administrative boundaries. Default value: `true`.
@@ -47,7 +59,19 @@ extension MapStyle {
         colorRoadLabels: StyleColor? = nil,
         colorRoads: StyleColor? = nil,
         colorTrunks: StyleColor? = nil,
+        densityArtsPointOfInterestLabels: Double? = nil,
+        densityAutomotivePointOfInterestLabels: Double? = nil,
+        densityEducationPointOfInterestLabels: Double? = nil,
+        densityFoodPointOfInterestLabels: Double? = nil,
+        densityLodgingPointOfInterestLabels: Double? = nil,
+        densityMedicalPointOfInterestLabels: Double? = nil,
+        densityModePointOfInterestLabels: StandardDensityModePointOfInterestLabels? = nil,
+        densityOtherPointOfInterestLabels: Double? = nil,
+        densityParkPointOfInterestLabels: Double? = nil,
         densityPointOfInterestLabels: Double? = nil,
+        densityServicePointOfInterestLabels: Double? = nil,
+        densityShopPointOfInterestLabels: Double? = nil,
+        densitySportPointOfInterestLabels: Double? = nil,
         fuelingStationModePointOfInterestLabels: StandardFuelingStationModePointOfInterestLabels? = nil,
         roadsBrightness: Double? = nil,
         showAdminBoundaries: Bool? = nil
@@ -72,7 +96,19 @@ extension MapStyle {
         config.encode(key: "colorRoadLabels", value: colorRoadLabels)
         config.encode(key: "colorRoads", value: colorRoads)
         config.encode(key: "colorTrunks", value: colorTrunks)
+        config.encode(key: "densityArtsPointOfInterestLabels", value: densityArtsPointOfInterestLabels)
+        config.encode(key: "densityAutomotivePointOfInterestLabels", value: densityAutomotivePointOfInterestLabels)
+        config.encode(key: "densityEducationPointOfInterestLabels", value: densityEducationPointOfInterestLabels)
+        config.encode(key: "densityFoodPointOfInterestLabels", value: densityFoodPointOfInterestLabels)
+        config.encode(key: "densityLodgingPointOfInterestLabels", value: densityLodgingPointOfInterestLabels)
+        config.encode(key: "densityMedicalPointOfInterestLabels", value: densityMedicalPointOfInterestLabels)
+        config.encode(key: "densityModePointOfInterestLabels", value: densityModePointOfInterestLabels)
+        config.encode(key: "densityOtherPointOfInterestLabels", value: densityOtherPointOfInterestLabels)
+        config.encode(key: "densityParkPointOfInterestLabels", value: densityParkPointOfInterestLabels)
         config.encode(key: "densityPointOfInterestLabels", value: densityPointOfInterestLabels)
+        config.encode(key: "densityServicePointOfInterestLabels", value: densityServicePointOfInterestLabels)
+        config.encode(key: "densityShopPointOfInterestLabels", value: densityShopPointOfInterestLabels)
+        config.encode(key: "densitySportPointOfInterestLabels", value: densitySportPointOfInterestLabels)
         config.encode(key: "fuelingStationModePointOfInterestLabels", value: fuelingStationModePointOfInterestLabels)
         config.encode(key: "roadsBrightness", value: roadsBrightness)
         config.encode(key: "showAdminBoundaries", value: showAdminBoundaries)

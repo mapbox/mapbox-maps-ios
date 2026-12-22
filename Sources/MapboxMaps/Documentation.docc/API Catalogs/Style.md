@@ -26,6 +26,8 @@
 - ``StandardBackgroundPointOfInterestLabels``
 - ``StandardColorModePointOfInterestLabels``
 - ``StandardFuelingStationModePointOfInterestLabels``
+- ``StandardDensityModePointOfInterestLabels``
+- ``StandardColorMode3dLandmarks``
 - ``StyleProjection``
 - ``StyleProjectionName``
 - ``CancelError``

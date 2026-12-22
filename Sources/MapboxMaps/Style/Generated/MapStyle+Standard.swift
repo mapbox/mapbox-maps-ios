@@ -14,9 +14,12 @@ extension MapStyle {
     ///   - showPedestrianRoads: Show or hide pedestrian roads, paths, and trails. Default value: `true`.
     ///   - show3dObjects: Show or hide all 3D objects, including buildings, landmarks, indoor areas, and trees. Default value: `true`.
     ///   - backgroundPointOfInterestLabels: Set background shape for POI labels. Default value: `circle`.
+    ///   - color3dLandmarkRoofs: Set a custom color for 3D landmark roofs. Default value: `hsl(22, 78%, 94%)`.
+    ///   - color3dLandmarkWalls: Set a custom color for 3D landmark walls. Default value: `hsl(0, 0%, 100%)`.
+    ///   - color3dLandmarkWindows: Set a custom color for 3D landmark windows. Default value: `hsl(208, 88%, 87%)`.
     ///   - colorAdminBoundaries: Set a custom color for administrative boundaries. Default value: `hsl(345, 100%, 70%)`.
     ///   - colorBuildingHighlight: Set a custom color for building fill extrusion when setting highlight state. Default value: `hsl(34, 30%, 93%)`.
-    ///   - colorBuildings: Set a custom color for 3D & 2D buildings. Default value: `hsl(40, 43%, 93%)`.
+    ///   - colorBuildings: Set a custom color for 3D & 2D buildings. Default value: `hsl(30, 53%, 93%)`.
     ///   - colorBuildingSelect: Set a custom color for building fill extrusion when setting select state. Default value: `hsl(214, 82%, 63%)`.
     ///   - colorCommercial: Set a custom color for commercial areas. Default value: `hsla(24, 100%, 94%, 1)`.
     ///   - colorEducation: Set a custom color for education areas. Default value: `hsl(40, 50%, 88%)`.
@@ -27,7 +30,8 @@ extension MapStyle {
     ///   - colorIndustrial: Set a custom color for industrial areas and airports. Default value: `hsl(230, 15%, 92%)`.
     ///   - colorLand: Set a custom color for land. Default value: `hsl(20, 20%, 95%)`.
     ///   - colorMedical: Set a custom color for medical areas. Default value: `hsl(0, 50%, 92%)`.
-    ///   - colorMix3dLandmarks: Set the color mix level for landmark building models.
+    ///   - colorMix3dLandmarks: Blend landmark colors from a simplified, stylized palette toward their real-world material colors.
+    ///   - colorMode3dLandmarks: Use the default colors or set custom colors for 3D landmark buildings. Default value: `default`.
     ///   - colorModePointOfInterestLabels: Use the default categorical colors or set a single custom color for POI labels. Default value: `default`.
     ///   - colorMotorways: Set a custom color for motorway roads. Default value: `hsl(214, 23%, 70%)`.
     ///   - colorPlaceLabelHighlight: Set a custom color for place labels when setting highlight state. Default value: `hsl(4, 43%, 55%)`.
@@ -38,7 +42,19 @@ extension MapStyle {
     ///   - colorRoads: Set a custom color for other roads. Default value: `hsl(224, 25%, 80%)`.
     ///   - colorTrunks: Set a custom color for trunk roads. Default value: `hsl(235, 20%, 70%)`.
     ///   - colorWater: Set a custom color for water. Default value: `hsl(200, 100%, 80%)`.
+    ///   - densityArtsPointOfInterestLabels: Set the density of museum, theatre, monument and landmark labels. Default value: `3`.
+    ///   - densityAutomotivePointOfInterestLabels: Set the density of car park, fuel station and car repair labels. Default value: `3`.
+    ///   - densityEducationPointOfInterestLabels: Set the density of school, college and university labels. Default value: `3`.
+    ///   - densityFoodPointOfInterestLabels: Set the density of restaurant, cafe and bar labels. Default value: `3`.
+    ///   - densityLodgingPointOfInterestLabels: Set the density of hotel, motel and hostel labels. Default value: `3`.
+    ///   - densityMedicalPointOfInterestLabels: Set the density of doctor, dentist, pharmacy and hospital labels. Default value: `3`.
+    ///   - densityModePointOfInterestLabels: Use one density for all POIs, or set one per category. Default value: `default`.
+    ///   - densityOtherPointOfInterestLabels: Set the density of town hall, post office, place of worship and other POI labels. Default value: `3`.
+    ///   - densityParkPointOfInterestLabels: Set the density of park, garden and playground labels. Default value: `3`.
     ///   - densityPointOfInterestLabels: Set the density of POI labels. Default value: `3`.
+    ///   - densityServicePointOfInterestLabels: Set the density of bank, laundry and bicycle rental labels. Default value: `3`.
+    ///   - densityShopPointOfInterestLabels: Set the density of clothing store, grocery and convenience store labels. Default value: `3`.
+    ///   - densitySportPointOfInterestLabels: Set the density of gym, sports pitch and pool labels. Default value: `3`.
     ///   - fuelingStationModePointOfInterestLabels: Control the visibility of fuel and electric charging station POI labels. Default displays both types. Default value: `default`.
     ///   - roadsBrightness: Control how bright roads appear in dark styles. Default value: `0.4`.
     ///   - show3dBuildings: Show or hide 3D buildings. Default value: `true`.
@@ -63,6 +79,9 @@ extension MapStyle {
         showPedestrianRoads: Bool? = nil,
         show3dObjects: Bool? = nil,
         backgroundPointOfInterestLabels: StandardBackgroundPointOfInterestLabels? = nil,
+        color3dLandmarkRoofs: StyleColor? = nil,
+        color3dLandmarkWalls: StyleColor? = nil,
+        color3dLandmarkWindows: StyleColor? = nil,
         colorAdminBoundaries: StyleColor? = nil,
         colorBuildingHighlight: StyleColor? = nil,
         colorBuildings: StyleColor? = nil,
@@ -77,6 +96,7 @@ extension MapStyle {
         colorLand: StyleColor? = nil,
         colorMedical: StyleColor? = nil,
         colorMix3dLandmarks: Double? = nil,
+        colorMode3dLandmarks: StandardColorMode3dLandmarks? = nil,
         colorModePointOfInterestLabels: StandardColorModePointOfInterestLabels? = nil,
         colorMotorways: StyleColor? = nil,
         colorPlaceLabelHighlight: StyleColor? = nil,
@@ -87,7 +107,19 @@ extension MapStyle {
         colorRoads: StyleColor? = nil,
         colorTrunks: StyleColor? = nil,
         colorWater: StyleColor? = nil,
+        densityArtsPointOfInterestLabels: Double? = nil,
+        densityAutomotivePointOfInterestLabels: Double? = nil,
+        densityEducationPointOfInterestLabels: Double? = nil,
+        densityFoodPointOfInterestLabels: Double? = nil,
+        densityLodgingPointOfInterestLabels: Double? = nil,
+        densityMedicalPointOfInterestLabels: Double? = nil,
+        densityModePointOfInterestLabels: StandardDensityModePointOfInterestLabels? = nil,
+        densityOtherPointOfInterestLabels: Double? = nil,
+        densityParkPointOfInterestLabels: Double? = nil,
         densityPointOfInterestLabels: Double? = nil,
+        densityServicePointOfInterestLabels: Double? = nil,
+        densityShopPointOfInterestLabels: Double? = nil,
+        densitySportPointOfInterestLabels: Double? = nil,
         fuelingStationModePointOfInterestLabels: StandardFuelingStationModePointOfInterestLabels? = nil,
         roadsBrightness: Double? = nil,
         show3dBuildings: Bool? = nil,
@@ -113,6 +145,9 @@ extension MapStyle {
         config.encode(key: "showPedestrianRoads", value: showPedestrianRoads)
         config.encode(key: "show3dObjects", value: show3dObjects)
         config.encode(key: "backgroundPointOfInterestLabels", value: backgroundPointOfInterestLabels)
+        config.encode(key: "color3dLandmarkRoofs", value: color3dLandmarkRoofs)
+        config.encode(key: "color3dLandmarkWalls", value: color3dLandmarkWalls)
+        config.encode(key: "color3dLandmarkWindows", value: color3dLandmarkWindows)
         config.encode(key: "colorAdminBoundaries", value: colorAdminBoundaries)
         config.encode(key: "colorBuildingHighlight", value: colorBuildingHighlight)
         config.encode(key: "colorBuildings", value: colorBuildings)
@@ -127,6 +162,7 @@ extension MapStyle {
         config.encode(key: "colorLand", value: colorLand)
         config.encode(key: "colorMedical", value: colorMedical)
         config.encode(key: "colorMix3dLandmarks", value: colorMix3dLandmarks)
+        config.encode(key: "colorMode3dLandmarks", value: colorMode3dLandmarks)
         config.encode(key: "colorModePointOfInterestLabels", value: colorModePointOfInterestLabels)
         config.encode(key: "colorMotorways", value: colorMotorways)
         config.encode(key: "colorPlaceLabelHighlight", value: colorPlaceLabelHighlight)
@@ -137,7 +173,19 @@ extension MapStyle {
         config.encode(key: "colorRoads", value: colorRoads)
         config.encode(key: "colorTrunks", value: colorTrunks)
         config.encode(key: "colorWater", value: colorWater)
+        config.encode(key: "densityArtsPointOfInterestLabels", value: densityArtsPointOfInterestLabels)
+        config.encode(key: "densityAutomotivePointOfInterestLabels", value: densityAutomotivePointOfInterestLabels)
+        config.encode(key: "densityEducationPointOfInterestLabels", value: densityEducationPointOfInterestLabels)
+        config.encode(key: "densityFoodPointOfInterestLabels", value: densityFoodPointOfInterestLabels)
+        config.encode(key: "densityLodgingPointOfInterestLabels", value: densityLodgingPointOfInterestLabels)
+        config.encode(key: "densityMedicalPointOfInterestLabels", value: densityMedicalPointOfInterestLabels)
+        config.encode(key: "densityModePointOfInterestLabels", value: densityModePointOfInterestLabels)
+        config.encode(key: "densityOtherPointOfInterestLabels", value: densityOtherPointOfInterestLabels)
+        config.encode(key: "densityParkPointOfInterestLabels", value: densityParkPointOfInterestLabels)
         config.encode(key: "densityPointOfInterestLabels", value: densityPointOfInterestLabels)
+        config.encode(key: "densityServicePointOfInterestLabels", value: densityServicePointOfInterestLabels)
+        config.encode(key: "densityShopPointOfInterestLabels", value: densityShopPointOfInterestLabels)
+        config.encode(key: "densitySportPointOfInterestLabels", value: densitySportPointOfInterestLabels)
         config.encode(key: "fuelingStationModePointOfInterestLabels", value: fuelingStationModePointOfInterestLabels)
         config.encode(key: "roadsBrightness", value: roadsBrightness)
         config.encode(key: "show3dBuildings", value: show3dBuildings)
@@ -304,6 +352,21 @@ public struct StandardBackgroundPointOfInterestLabels: RawRepresentable, Hashabl
     public static let noBackground = StandardBackgroundPointOfInterestLabels(rawValue: "none")
 }
 
+/// Use the default colors or set custom colors for 3D landmark buildings.
+public struct StandardColorMode3dLandmarks: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+
+    public init(rawValue: String) {
+        self.rawValue = rawValue
+    }
+
+    /// Default color mode 3 d landmarks.
+    public static let `default` = StandardColorMode3dLandmarks(rawValue: "default")
+
+    /// Custom color mode 3 d landmarks.
+    public static let custom = StandardColorMode3dLandmarks(rawValue: "custom")
+}
+
 /// Use the default categorical colors or set a single custom color for POI labels.
 public struct StandardColorModePointOfInterestLabels: RawRepresentable, Hashable, Sendable {
     public let rawValue: String
@@ -317,6 +380,21 @@ public struct StandardColorModePointOfInterestLabels: RawRepresentable, Hashable
 
     /// Single color mode point of interest labels.
     public static let single = StandardColorModePointOfInterestLabels(rawValue: "single")
+}
+
+/// Use one density for all POIs, or set one per category.
+public struct StandardDensityModePointOfInterestLabels: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+
+    public init(rawValue: String) {
+        self.rawValue = rawValue
+    }
+
+    /// Default density mode point of interest labels.
+    public static let `default` = StandardDensityModePointOfInterestLabels(rawValue: "default")
+
+    /// Categorical density mode point of interest labels.
+    public static let categorical = StandardDensityModePointOfInterestLabels(rawValue: "categorical")
 }
 
 /// Control the visibility of fuel and electric charging station POI labels. Default displays both types.

@@ -86,6 +86,8 @@ try mapView.mapboxMap.setProjection(.albers(
 * Fix symbols with zoom- and feature-dependent text or icon size being drawn too large between zoom stops when using a global scale factor.
 * Fix a crash caused by updating a raster texture before its asynchronous upload had finished.
 * Fix a bug where chained `let` and `var` expressions cause the renderer to hang.
+## 11.35.6 - 22 December, 2026
+
 ## 11.35.5 - 09 December, 2026
 
 ## 11.35.4 - 03 December, 2026

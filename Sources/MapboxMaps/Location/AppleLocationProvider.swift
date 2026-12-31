@@ -110,13 +110,16 @@ public final class AppleLocationProvider {
     private lazy var headingObservingAdapter = SignalObservingAdapter(signal: onHeadingUpdate, notify: notifyHeadingObserver(_:_:))
 #endif
 
-    private var latestLocationAndAccuracyAuth: ([CLLocation], CLAccuracyAuthorization) {
+    // Core Location reports the initial authorization through its delegate. Reading
+    // accuracyAuthorization during map construction can block on locationd.
+    private var latestLocationAndAccuracyAuth: ([CLLocation], CLAccuracyAuthorization?) = ([], nil) {
         didSet {
-            if latestLocationAndAccuracyAuth.1 != oldValue.1 {
-                delegate?.appleLocationProvider(self, didChangeAccuracyAuthorization: latestLocationAndAccuracyAuth.1)
+            let (locations, accuracyAuth) = latestLocationAndAccuracyAuth
+            guard let accuracyAuth else { return }
+            if let previous = oldValue.1, accuracyAuth != previous {
+                delegate?.appleLocationProvider(self, didChangeAccuracyAuthorization: accuracyAuth)
             }
 
-            let (locations, accuracyAuth) = latestLocationAndAccuracyAuth
             if !locations.isEmpty {
                 locationSubject.value = locations.map {
                     Location(clLocation: $0, extra: Location.makeExtra(for: accuracyAuth))
@@ -168,7 +171,6 @@ public final class AppleLocationProvider {
                   locationManagerDelegateProxy: CLLocationManagerDelegateProxy) {
         self.locationManager = locationManager
         self.mayRequestWhenInUseAuthorization = mayRequestWhenInUseAuthorization
-        self.latestLocationAndAccuracyAuth = ([], locationManager.accuracyAuthorization)
         self.locationManagerDelegateProxy = locationManagerDelegateProxy
         self.locationManager.delegate = locationManagerDelegateProxy
 
@@ -278,7 +280,10 @@ extension AppleLocationProvider: HeadingProvider {
 // they may be deinited without ever being explicitly removed.
 extension AppleLocationProvider: CLLocationManagerDelegateProxyDelegate {
     public func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        latestLocationAndAccuracyAuth.0 = locations
+        // If a location arrives first, preserve its actual precision without
+        // assuming full accuracy or reporting an initial value as a change.
+        let accuracy = latestLocationAndAccuracyAuth.1 ?? locationManager.accuracyAuthorization
+        latestLocationAndAccuracyAuth = (locations, accuracy)
     }
 
 #if !(swift(>=5.9) && os(visionOS))
@@ -293,6 +298,8 @@ extension AppleLocationProvider: CLLocationManagerDelegateProxyDelegate {
     }
 
     public func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        // A map that has never used location has no accuracy state to refresh.
+        guard isLocationUpdating || delegate != nil || latestLocationAndAccuracyAuth.1 != nil else { return }
         let accuracyAuthorization = locationManager.accuracyAuthorization
         if isLocationUpdating,
            locationManager.authorizationStatus.isAuthorized,

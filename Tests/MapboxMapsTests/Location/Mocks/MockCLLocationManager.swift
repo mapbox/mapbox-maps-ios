@@ -8,7 +8,7 @@ final class MockCLLocationManager: CLLocationManagerProtocol {
 
     var authorizationStatus: CLAuthorizationStatus = .notDetermined
 
-    var accuracyAuthorization: CLAccuracyAuthorization = .fullAccuracy
+    @Stubbed var accuracyAuthorization: CLAccuracyAuthorization = .fullAccuracy
 
     @Stubbed var delegate: CLLocationManagerDelegate?
 

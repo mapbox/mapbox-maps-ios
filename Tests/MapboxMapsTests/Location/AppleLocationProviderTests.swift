@@ -46,6 +46,29 @@ final class AppleLocationProviderTests: XCTestCase {
     }
 #endif
 
+    func testInitializationDoesNotReadAccuracyAuthorization() {
+        XCTAssertTrue(locationManager.$accuracyAuthorization.getStub.invocations.isEmpty)
+    }
+
+    func testUnusedProviderDoesNotReadAccuracyOnInitialAuthorizationCallback() {
+        locationProvider.delegate = nil
+        locationProvider.locationManagerDidChangeAuthorization(CLLocationManager())
+
+        XCTAssertTrue(locationManager.$accuracyAuthorization.getStub.invocations.isEmpty)
+    }
+
+    func testFirstLocationBeforeAuthorizationCallbackUsesActualAccuracy() {
+        locationManager.accuracyAuthorization = .reducedAccuracy
+        let manager = CLLocationManager()
+
+        locationProvider.locationManager(manager, didUpdateLocations: [CLLocation()])
+        locationProvider.locationManager(manager, didUpdateLocations: [CLLocation()])
+
+        XCTAssertEqual(locationProvider.latestLocation?.accuracyAuthorization, .reducedAccuracy)
+        XCTAssertEqual(locationManager.$accuracyAuthorization.getStub.invocations.count, 1)
+        XCTAssertTrue(delegate.didChangeAccuracyAuthorizationStub.invocations.isEmpty)
+    }
+
     func testInitializationDoesNotStartOrStopUpdating() {
         XCTAssertTrue(locationManager.startUpdatingLocationStub.invocations.isEmpty)
         XCTAssertTrue(locationManager.stopUpdatingLocationStub.invocations.isEmpty)
@@ -329,6 +352,7 @@ final class AppleLocationProviderTests: XCTestCase {
         delegate = MockLocationProducerDelegate()
         locationProvider.delegate = delegate
         addNoopLocationObserver()
+        locationProvider.locationManagerDidChangeAuthorization(CLLocationManager())
         locationManager.accuracyAuthorization = accuracyAuthorizationValues[changedIndex]
 
         locationProvider.locationManagerDidChangeAuthorization(CLLocationManager())
